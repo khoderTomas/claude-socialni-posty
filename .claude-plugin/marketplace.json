@@ -1,0 +1,14 @@
+{
+  "name": "socialni-posty",
+  "description": "Postupy pro Clauda e-shopu: videa a posty na Instagram a Facebook přes konektor e-shopu.",
+  "owner": {
+    "name": "Tomáš Khoder"
+  },
+  "plugins": [
+    {
+      "name": "socialni-posty",
+      "source": "./plugins/socialni-posty",
+      "description": "Tvorba videa ze záběrů s rubrikou kritiky, týdenní plán postů a pravidla textů pro sítě e-shopu."
+    }
+  ]
+}
