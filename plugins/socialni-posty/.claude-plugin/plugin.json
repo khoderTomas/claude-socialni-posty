@@ -1,6 +1,6 @@
 {
   "name": "socialni-posty",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Tvorba videa ze záběrů s rubrikou kritiky, týdenní plán postů a pravidla textů pro sítě e-shopu. Potřebuje konektor e-shopu s nástroji postů.",
   "author": {
     "name": "Tomáš Khoder"

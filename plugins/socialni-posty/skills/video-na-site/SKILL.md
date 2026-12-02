@@ -1,6 +1,6 @@
 ---
 name: video-na-site
-description: Postup tvorby krátkého videa na Instagram a Facebook (reel, story, obal) ze záběrů z telefonu přes konektor e-shopu s nástroji social_rozbor_videi, social_navrh_videa a social_render. Drží stejný postup a rubriku kritiky v každé konverzaci o videu, hodnocení 1 až 10 a opravy do 8 a více. Použij, když uživatel chce reel, story nebo video na sítě ze svých záběrů, posílá videa „na socky“, chce sestříhat záběry, upravit náhled videa nebo zveřejnit hotové video. Nepoužívej na obrázkový post bez videa (create_social_image) ani na plán postů na týden (skill plan-postu).
+description: Postup tvorby krátkého videa na Instagram a Facebook (reel, story, obal) ze záběrů z telefonu přes konektor e-shopu s nástroji social_rozbor_videi, social_navrh_videa, social_render a social_stav_renderu. Drží stejný postup a rubriku kritiky v každé konverzaci o videu, hodnocení 1 až 10 a opravy do 8 a více. Použij, když uživatel chce reel, story nebo video na sítě ze svých záběrů, posílá videa „na socky“, chce sestříhat záběry, upravit náhled videa, zveřejnit hotové video, nebo vloží odkaz na dokument s hotovým videem (rovnou import_social_package, ne prohlížeč). Nepoužívej na obrázkový post bez videa (create_social_image) ani na plán postů na týden (skill plan-postu).
 ---
 
 # Video na sítě ze záběrů z telefonu
@@ -8,6 +8,10 @@ description: Postup tvorby krátkého videa na Instagram a Facebook (reel, story
 Cíl: z pár záběrů uživatele udělat reel a story, které vypadají profesionálně, drží linku e-shopu a projdou pravidly sítí. Rozhoduje uživatel: ty navrhuješ, kritizuješ a opravuješ, on schvaluje a zveřejňuje.
 
 Značku, fakta o e-shopu a technickou kontrolu dodává konektor. Barvy, písmo ani logo si nevymýšlej a nepiš je do scénáře, šablony je mají. Když konektor nebo jeho nástroje tvorby videa nemáš, řekni to uživateli jednou větou a dál nepokračuj.
+
+## Odkaz na dokument s hotovým videem
+
+Když uživatel vloží odkaz na dokument a chce z něj post, reel nebo story, zavolej rovnou `import_social_package` s tím odkazem. Stránku neotvírej prohlížečem, nečti ji nástrojem na web a nechtěj po uživateli její text: videa, obal a popisky z ní umí vzít jen tenhle nástroj. Když ho mezi načtenými nástroji nevidíš, vyhledej ho podle jména. Pak pokračuj krokem 9.
 
 ## Postup
 
@@ -21,9 +25,13 @@ Značku, fakta o e-shopu a technickou kontrolu dodává konektor. Barvy, písmo 
    - texty podle skillu `texty-postu`, popisek pro Instagram i Facebook (bez popisků nevznikne video k převzetí);
    - obal ze záběru s člověkem nebo s pohybem, jiný snímek než u minulého videa.
    Chyby z odpovědi oprav a pošli znovu. Varování řekni uživateli jako doporučení.
-6. **Náhled.** `social_render` s `navrh_id` a `nahled: true`. Běží na pozadí: volej ho znovu se stejným `uloha_id`, dokud nevrátí hotovo, nečekej na uživatele. Pošli mu odkaz na stránku s přehrávačem.
+6. **Náhled.** `social_render` s `navrh_id` a `nahled: true`, jen jednou: v Claudovi každé volání otevře nové okno Průběh renderu. Řekni uživateli jednou větou, že video uvidí v okně. Stav zjišťuj nástrojem `social_stav_renderu` s `uloha_id` (okno neotevírá), dokud nevrátí hotový náhled se snímky, nečekej na uživatele. Bez okna (Claude Code, Codex) mu pošli odkaz na stránku s přehrávačem.
 7. **Kritika.** Projdi snímky a měření z náhledu podle rubriky níž. Uživateli napiš skóre po kritériích, nálezy s časem a co opravíš. Opravy jsou nový `social_navrh_videa` a nový náhled. Opakuj, dokud celkové skóre není aspoň 8 a nezbývá nález vysoké ani střední závažnosti, nejvýš tři kola; pak řekni, co brání (typicky chybí záběr, který by to spravil, a co natočit).
-8. **Plné video.** Až uživatel s náhledem souhlasí: `social_render` s `nahled: false`. Hotový render vrátí `nahrano_id` reelu, story a obalu a popisky.
+8. **Plné video.** V Claudovi ho spouští uživatel tlačítkem Použít v okně, klidně než dopíšeš odpověď. Netvrď, že ještě neběží, že ho pustíš ty nebo že čeká na jeho souhlas, a napiš, ať klikne na Použít, až bude spokojený.
+   - Sám ho spusť (`social_render` s `nahled: false`), jen když si o něj uživatel řekne v chatu a stav náhledu nehlásí `plne_video`.
+   - Běží několik minut a v Claudovi ho hlídá a převezme okno. Odpověď ukonči a na stav se neptej, dokud se uživatel neozve.
+   - Bez okna ho spusť po souhlasu s náhledem, volej `social_stav_renderu` až do konce a hotové video převezmi jedním `social_render` s `uloha_id`.
+   Převzaté video má `nahrano_id` reelu, story a obalu a popisky.
 9. **Návrh postu.** `stage_social_post`: reel (`typ: reel`, `nahrano_id`, `obal_nahrano_id`, popisky), story zvlášť (`typ: story`, bez textů). Ukaž náhled.
 10. **Zveřejnění.** `publish_social_post` jen po výslovném souhlasu s konkrétním návrhem, každý návrh zvlášť, nikdy ve stejné odpovědi jako náhled. Na pozdější čas `schedule_social_post` (skill `plan-postu`). Video se zveřejňuje na pozadí: výsledek s odkazy vrátí další volání se stejným `navrh_id` za pár minut.
 
