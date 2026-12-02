@@ -13,7 +13,7 @@ Značku, fakta o e-shopu a technickou kontrolu dodává konektor. Barvy, písmo 
 
 1. **Zadání.** Zjisti, o čem video je (téma, pointa jednou větou), na kdy a kam (reel, story, obojí). Když to uživatel neřekl, navrhni sám podle záběrů a zeptej se jen na to, co z nich nepoznáš.
 2. **Nahrání.** `upload_social_media` otevře okno Nahrát. Ať vybere všechny záběry naráz. Dokud okno nahrává, nepokračuj. Na telefonu nebo u velkých videí dej odkaz na stránku; když napíše pokračuj, vezmi dávku z `list_social_uploads` s `davka: posledni`. Video přiložené přímo do chatu konektor nedostane.
-3. **Rozbor.** `social_rozbor_videi` s `nahrano_id` všech videí. Projdi archy snímků a ke každému záběru si poznamenej: co se děje, kde je člověk, ruce a hlavní předmět (bod zájmu v procentech z mřížky), kde je záběr ostrý a klidný, co je v obraze, co nesmí ven (obrazovka s objednávkami, čitelná adresa nebo jméno na štítku, tvář člověka, který o natáčení nevěděl). Z toho vyber háček, děj a pointu.
+3. **Rozbor.** `social_rozbor_videi` s `nahrano_id` všech videí. Projdi archy snímků a ke každému záběru si poznamenej: co se děje, kde je člověk, ruce a hlavní předmět (bod zájmu v procentech z mřížky), kde je záběr ostrý a klidný, co je v obraze, co nesmí ven (obrazovka s objednávkami, čitelná adresa nebo jméno na štítku, tvář člověka, který o natáčení nevěděl, plakát, fotka nebo nápis na zdi, který k e-shopu nepatří). Z toho vyber háček, děj a pointu.
 4. **Hudba.** `social_hudba` bez parametrů ukáže knihovnu. Vyber skladbu podle nálady a tempa; stejnou skladbu ve dvou videích po sobě nedávej. Novou skladbu jen na žádost uživatele a na dvakrát: nejdřív odhad, `potvrzeno: true` až po jeho výslovném souhlasu.
 5. **Návrh.** `social_navrh_videa` s receptem a sloty:
    - `pribeh` (15 až 20 s, háček, děj, pointa) na příběh s člověkem a postupem, `rychly-strih` (14 až 17 s) na tempo a hodně krátkých záběrů;
@@ -49,5 +49,6 @@ Nejčastější nálezy a oprava:
 - Háček nad statickým záběrem bez člověka: na začátek dej záběr s pohybem nebo rukama, text háčku hned od prvního snímku.
 - Text dole přes ruce nebo produkt: posuň bod zájmu záběru nebo zvol jiný záběr pod text.
 - Pointa stojí na nápisu v záběru, který na telefonu nejde přečíst: dej ho do textu.
+- V pozadí je plakát, obrazovka nebo štítek, který nesmí ven: zvol jiný úsek záběru, nebo ho vyřízni bodem zájmu a přiblížením.
 - Konec stojí: poslední záběr s pohybem nebo karta s výzvou.
 - Video tvrdí víc, než záběry ukazují: přepiš text, ne záběry.
